@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111111">
+<title>墨西哥城Vlog分镜方案</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#111;color:#fff;line-height:1.6;padding-bottom:40px}
+.header{padding:24px 16px;text-align:center;background:linear-gradient(180deg,#1a1a2e,#111);border-bottom:1px solid #333}
+.header .tag{font-size:11px;letter-spacing:3px;color:#e94560;margin-bottom:8px}
+.header h1{font-size:24px;margin-bottom:8px}
+.header p{font-size:13px;color:#888}
+.crew{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.crew span{font-size:12px;background:#222;padding:6px 12px;border-radius:20px}
+.nav{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;background:#0a0a0a;position:sticky;top:0;z-index:100;-webkit-overflow-scrolling:touch}
+.nav a{flex-shrink:0;padding:10px 16px;background:#222;border-radius:10px;color:#aaa;font-size:13px;text-decoration:none;white-space:nowrap}
+.nav a.active{background:#e94560;color:#fff}
+.main{padding:16px}
+.day{display:none}
+.day:target{display:block}
+.day:first-of-type{display:block}
+.day-header{background:#1a1a2e;padding:16px;border-radius:12px;margin-bottom:16px}
+.day-header.hl{border:2px solid #ff6b35}
+.day-header h2{font-size:20px;margin-bottom:4px}
+.day-header p{font-size:12px;color:#888}
+.scene{background:#1a1a1a;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.scene summary{padding:16px;list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px}
+.scene summary::-webkit-details-marker{display:none}
+.scene summary::after{content:"▼";margin-left:auto;font-size:10px;color:#666;transition:transform 0.3s}
+.scene[open] summary::after{transform:rotate(180deg)}
+.scene[open]{border:1px solid #e94560}
+.scene .icon{font-size:28px}
+.scene .info h3{font-size:15px;margin-bottom:2px}
+.scene .info p{font-size:11px;color:#888}
+.scene-body{padding:0 16px 16px;border-top:1px solid #333}
+.label{font-size:11px;color:#e94560;margin:16px 0 10px;font-weight:bold;letter-spacing:1px}
+.shot{background:#252525;padding:14px;border-radius:10px;margin-bottom:10px}
+.shot-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.shot-head strong{font-size:13px;color:#f9a825}
+.shot-head span{font-size:10px;background:#333;padding:3px 10px;border-radius:6px;color:#ccc}
+.shot p{font-size:13px;color:#ddd}
+.shot .tip{margin-top:10px;padding:10px 12px;background:#1a1a1a;border-left:3px solid #e94560;border-radius:0 8px 8px 0;font-size:12px;color:#aaa}
+.dialogue{background:linear-gradient(135deg,#2d2a1a,#252015);padding:14px;border-radius:10px;margin-top:14px;border:1px solid #3d3a2a}
+.dialogue strong{font-size:11px;color:#ffb703;display:block;margin-bottom:6px}
+.dialogue p{font-size:13px}
+.broll{margin-top:14px}
+.broll strong{font-size:11px;color:#666;display:block;margin-bottom:8px}
+.broll span{display:inline-block;font-size:11px;background:#222;padding:5px 10px;border-radius:6px;margin:0 6px 6px 0;color:#999}
+.section{background:#1a1a1a;padding:20px 16px;border-radius:12px;margin:20px 16px}
+.section h3{font-size:16px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #333}
+.item{background:#252525;padding:14px;border-radius:10px;margin-bottom:10px;font-size:13px}
+.item strong{display:block;margin-bottom:4px;color:#fff}
+.item small{color:#ffb703;font-size:11px}
+.item span{color:#aaa}
+.fun{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.fun div{background:#252525;padding:16px 10px;border-radius:10px;text-align:center}
+.fun .emoji{font-size:24px;display:block;margin-bottom:6px}
+.fun .title{font-size:13px;font-weight:bold;display:block;margin-bottom:2px}
+.fun .desc{font-size:10px;color:#888}
+footer{text-align:center;padding:30px 16px;color:#555;font-size:12px;border-top:1px solid #222;margin-top:20px}
+@media(min-width:768px){
+.main{max-width:800px;margin:0 auto}
+.section{margin:20px auto;max-width:800px}
+.fun{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="tag">VLOG PRODUCTION GUIDE</div>
+<h1>🇲🇽 墨西哥城 · 5日探险</h1>
+<p>三人行 · 金字塔 · 火山 · 美食 · 冒险</p>
+<div class="crew">
+<span>👤 Yining</span>
+<span>👤 Annie</span>
+<span>👤 你</span>
+</div>
+</header>
+
+<nav class="nav">
+<a href="#day0" class="active" onclick="setActive(this)">✈️ Day 0</a>
+<a href="#day1" onclick="setActive(this)">🏛️ Day 1</a>
+<a href="#day2" onclick="setActive(this)">🏺 Day 2</a>
+<a href="#day3" onclick="setActive(this)">🎨 Day 3</a>
+<a href="#day4" onclick="setActive(this)">🌋 Day 4</a>
+<a href="#day5" onclick="setActive(this)">👋 Day 5</a>
+</nav>
+
+<main class="main">
+
+<!-- DAY 0 -->
+<section class="day" id="day0">
+<div class="day-header">
+<h2>✈️ 出发夜 · Toronto → CDMX</h2>
+<p>周日晚 - 周一凌晨 · 3个场景 · 约65秒素材</p>
+</div>
+
+<details class="scene">
+<summary>
+<span class="icon">🛫</span>
+<div class="info"><h3>机场集合</h3><p>30秒 · 期待/兴奋</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 开场镜头</strong><span>Pocket 3</span></div>
+<p>多伦多机场出发大厅全景，缓慢推进</p>
+<div class="tip">💡 用Pocket 3的延时功能拍摄人流</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 人物出场</strong><span>Pocket 3</span></div>
+<p>三人拖着行李走向镜头，自然打招呼</p>
+<div class="tip">💡 低角度仰拍让人物更有气势</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 综艺字幕点</strong><span>手机</span></div>
+<p>各自对着镜头说一句对这次旅行的期待</p>
+<div class="tip">💡 后期加搞笑字幕和表情包</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>开场白：'大家好，我们三个疯子决定去墨西哥城玩5天...'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 机票特写</span><span>☐ 护照盖章</span><span>☐ 登机口显示屏</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🌙</span>
+<div class="info"><h3>飞机上</h3><p>15秒 · 轻松</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 窗外夜景</strong><span>手机</span></div>
+<p>舷窗外的城市灯光逐渐消失</p>
+<div class="tip">💡 关闭机舱灯拍摄避免反光</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 机上状态</strong><span>手机</span></div>
+<p>三人困倦/看电影/吃飞机餐的状态</p>
+<div class="tip">💡 抓住真实搞笑瞬间</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以录一段三人对墨西哥认知的小测验</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 飞机餐</span><span>☐ 安全须知卡</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🌃</span>
+<div class="info"><h3>凌晨抵达</h3><p>20秒 · 疲惫但兴奋</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 落地瞬间</strong><span>Pocket 3</span></div>
+<p>飞机降落时的窗外画面</p>
+<div class="tip">💡 提前开始录制</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 入境过关</strong><span>手机</span></div>
+<p>过海关的紧张感（远景即可）</p>
+<div class="tip">💡 注意机场规定，不要正面拍摄海关人员</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 出机场</strong><span>Pocket 3</span></div>
+<p>走出机场大门，深呼吸'墨西哥！'</p>
+<div class="tip">💡 这是重要的情绪节点</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>出机场那一刻：'墨西哥城，我们来啦！'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 行李转盘</span><span>☐ 墨西哥城机场标识</span><span>☐ Uber叫车</span></div>
+</div>
+</details>
+</section>
+
+<!-- DAY 1 -->
+<section class="day" id="day1">
+<div class="day-header">
+<h2>🏛️ 城市探索日</h2>
+<p>周一 · 5个场景 · 约220秒素材</p>
+</div>
+
+<details class="scene">
+<summary>
+<span class="icon">🏠</span>
+<div class="info"><h3>Airbnb晨间</h3><p>25秒 · 慵懒/期待</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 房屋全景</strong><span>Pocket 3</span></div>
+<p>展示Airbnb内部环境，从门口推进</p>
+<div class="tip">💡 开窗让自然光进来</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 起床镜头</strong><span>手机</span></div>
+<p>三人起床的真实状态（可能很狼狈）</p>
+<div class="tip">💡 越真实越搞笑</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 早餐准备</strong><span>Pocket 3</span></div>
+<p>简单早餐或当地咖啡</p>
+<div class="tip">💡 食物特写配合期待表情</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以吐槽一下时差或者对住处的第一印象</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 窗外街景</span><span>☐ 房间细节</span><span>☐ 行程表/地图</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">📚</span>
+<div class="info"><h3>巴斯孔塞洛斯图书馆</h3><p>45秒 · 震撼/文艺</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 入口过渡</strong><span>Pocket 3</span></div>
+<p>从街道走进图书馆的过渡镜头</p>
+<div class="tip">💡 录制走进大门那个转折瞬间</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 空间震撼</strong><span>Pocket 3</span></div>
+<p>仰拍图书馆内部悬空书架的壮观结构</p>
+<div class="tip">💡 这是必拍镜头！静止3秒再移动</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 人物反应</strong><span>手机</span></div>
+<p>三人看到图书馆的真实反应</p>
+<div class="tip">💡 捕捉'哇'的瞬间</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 艺术镜头</strong><span>Pocket 3</span></div>
+<p>穿过书架的光影、走廊透视</p>
+<div class="tip">💡 寻找对称构图</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#5 互动镜头</strong><span>手机</span></div>
+<p>假装在看书/找书的搞笑互动</p>
+<div class="tip">💡 综艺感！可以设计小剧情</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'这不是图书馆，这是艺术品...' / 可以假装找一本奇怪的书</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 书脊特写</span><span>☐ 阅读的人们</span><span>☐ 建筑细节</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">⛪</span>
+<div class="info"><h3>索卡洛广场</h3><p>40秒 · 热闹/历史感</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 广场全景</strong><span>Pocket 3</span></div>
+<p>从一角拍摄整个广场的宏大场面</p>
+<div class="tip">💡 找制高点更佳</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 大教堂</strong><span>Pocket 3</span></div>
+<p>Metropolitan Cathedral外观</p>
+<div class="tip">💡 等云彩飘过更有层次</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 当地互动</strong><span>手机</span></div>
+<p>和当地人/街头艺人的互动</p>
+<div class="tip">💡 这是综艺感的来源！</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 街头美食</strong><span>Pocket 3</span></div>
+<p>尝试广场周边的街头小吃</p>
+<div class="tip">💡 真实反应比说好吃更有趣</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以挑战用西班牙语点餐/问路</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 墨西哥国旗</span><span>☐ 鸽子</span><span>☐ 街头表演者</span><span>☐ 建筑细节</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🗿</span>
+<div class="info"><h3>国家人类学博物馆</h3><p>50秒 · 震撼/学习</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 标志性入口</strong><span>Pocket 3</span></div>
+<p>博物馆标志性的蘑菇形喷泉</p>
+<div class="tip">💡 让水帘形成前景</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 阿兹特克太阳石</strong><span>Pocket 3</span></div>
+<p>镇馆之宝特写，缓慢环绕</p>
+<div class="tip">💡 这是必拍！多角度多拍几条</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 三人讲解</strong><span>手机三脚架</span></div>
+<p>轮流对着镜头介绍一个展品</p>
+<div class="tip">💡 增加知识性内容</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 展品巡览</strong><span>Pocket 3</span></div>
+<p>快速浏览各展厅的精华</p>
+<div class="tip">💡 后期可以做快进蒙太奇</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以玩'猜这是什么'的小游戏</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 展品特写</span><span>☐ 博物馆建筑</span><span>☐ 其他游客</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🍸</span>
+<div class="info"><h3>全球第一酒吧</h3><p>60秒 · 惊艳/享受</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 入场仪式感</strong><span>Pocket 3</span></div>
+<p>走进酒吧的过渡，从门外到门内</p>
+<div class="tip">💡 注意光线变化</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 环境氛围</strong><span>Pocket 3</span></div>
+<p>酒吧内部装潢、氛围灯光</p>
+<div class="tip">💡 低光环境注意Pocket 3设置</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 调酒过程</strong><span>手机</span></div>
+<p>调酒师制作鸡尾酒的过程</p>
+<div class="tip">💡 征得同意后拍摄</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 酒品展示</strong><span>Pocket 3</span></div>
+<p>三杯酒的特写，举杯cheers</p>
+<div class="tip">💡 让灯光打在酒上</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#5 品酒反应</strong><span>手机</span></div>
+<p>喝第一口的真实表情</p>
+<div class="tip">💡 反应要真实，可以猜价格</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#6 采访调酒师</strong><span>Pocket 3</span></div>
+<p>简短采访：推荐什么酒？</p>
+<div class="tip">💡 增加本地人互动元素</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'这杯酒值多少钱？' '为什么是全球第一？'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 酒单</span><span>☐ 其他客人（远景）</span><span>☐ 夜景窗外</span></div>
+</div>
+</details>
+</section>
+
+<!-- DAY 2 -->
+<section class="day" id="day2">
+<div class="day-header">
+<h2>🏺 金字塔探秘</h2>
+<p>周二 · 5个场景 · 约180秒素材</p>
+</div>
+
+<details class="scene">
+<summary>
+<span class="icon">🚐</span>
+<div class="info"><h3>出发路上</h3><p>20秒 · 期待</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 车窗风景</strong><span>Pocket 3</span></div>
+<p>从城市到郊外的风景变化</p>
+<div class="tip">💡 固定在车窗上拍延时</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 导游介绍</strong><span>手机</span></div>
+<p>私人导游做简单介绍</p>
+<div class="tip">💡 征得导游同意</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 车内互动</strong><span>手机</span></div>
+<p>三人在车上的兴奋状态</p>
+<div class="tip">💡 可以玩猜金字塔高度游戏</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>导游讲解阿兹特克历史的画外音</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 路边风景</span><span>☐ 当地村庄</span><span>☐ 远处山脉</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🔺</span>
+<div class="info"><h3>初见金字塔</h3><p>30秒 · 震撼</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 第一眼</strong><span>Pocket 3</span></div>
+<p>从入口处第一次看到金字塔全貌</p>
+<div class="tip">💡 录制三人第一反应！</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 规模对比</strong><span>Pocket 3</span></div>
+<p>人与金字塔的大小对比</p>
+<div class="tip">💡 让人物在画面边缘显得渺小</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 亡灵大道</strong><span>Pocket 3</span></div>
+<p>沿着亡灵大道行走</p>
+<div class="tip">💡 感受历史纵深感</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'两千年前这里是什么样子？'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 地面石头纹理</span><span>☐ 仙人掌</span><span>☐ 其他游客攀登</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">☀️</span>
+<div class="info"><h3>攀登太阳金字塔</h3><p>60秒 · 挑战/成就</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 开始攀登</strong><span>Pocket 3</span></div>
+<p>站在金字塔底仰望，开始攀登</p>
+<div class="tip">💡 表现台阶的陡峭</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 攀登过程</strong><span>手机</span></div>
+<p>三人攀登中的状态（喘气、鼓励）</p>
+<div class="tip">💡 真实的辛苦更有感染力</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 中途休息</strong><span>手机</span></div>
+<p>半途回望，展示已爬高度</p>
+<div class="tip">💡 展示恐高感</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 登顶瞬间</strong><span>Pocket 3</span></div>
+<p>最后几步+到达顶端</p>
+<div class="tip">💡 捕捉到达瞬间的表情！</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#5 顶端全景</strong><span>Pocket 3</span></div>
+<p>360度展示顶端视野</p>
+<div class="tip">💡 用延时模式拍一条</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#6 胜利合影</strong><span>手机三脚架</span></div>
+<p>三人在顶端合影</p>
+<div class="tip">💡 请路人帮忙拍一张</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'还有多远？' '我要死了' '值了！'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 台阶特写</span><span>☐ 游客们</span><span>☐ 远处月亮金字塔</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🌙</span>
+<div class="info"><h3>月亮金字塔</h3><p>40秒 · 宁静/感悟</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 远眺对比</strong><span>Pocket 3</span></div>
+<p>从太阳金字塔远望月亮金字塔</p>
+<div class="tip">💡 等光线好的时刻</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 月亮广场</strong><span>Pocket 3</span></div>
+<p>月亮金字塔前的广场</p>
+<div class="tip">💡 人少的角度</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 文化讲解</strong><span>手机</span></div>
+<p>导游讲解月亮金字塔的意义</p>
+<div class="tip">💡 知识性内容</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>导游讲解配合画面</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 石雕细节</span><span>☐ 考古遗迹</span><span>☐ 当地摊贩</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🌮</span>
+<div class="info"><h3>当地午餐</h3><p>30秒 · 轻松/体验</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 餐厅环境</strong><span>Pocket 3</span></div>
+<p>当地餐厅的环境</p>
+<div class="tip">💡 捕捉当地特色</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 美食展示</strong><span>Pocket 3</span></div>
+<p>墨西哥传统菜品</p>
+<div class="tip">💡 光线要好！</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 吃播反应</strong><span>手机</span></div>
+<p>尝试当地食物的反应</p>
+<div class="tip">💡 真实反应最重要</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'这是什么虫子？' '好吃吗？' '再来一份！'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 玉米饼制作</span><span>☐ 调料</span><span>☐ 饮品</span></div>
+</div>
+</details>
+</section>
+
+<!-- DAY 3 -->
+<section class="day" id="day3">
+<div class="day-header">
+<h2>🎨 城市深度游</h2>
+<p>周三 · 4个场景 · 约150秒素材</p>
+</div>
+
+<details class="scene">
+<summary>
+<span class="icon">🖼️</span>
+<div class="info"><h3>弗里达故居</h3><p>40秒 · 艺术/感性</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 蓝房子外观</strong><span>Pocket 3</span></div>
+<p>标志性的蓝色外墙</p>
+<div class="tip">💡 等阳光打在墙上</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 庭院花园</strong><span>Pocket 3</span></div>
+<p>院子里的植物和装饰</p>
+<div class="tip">💡 感受艺术家的生活空间</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 艺术品镜头</strong><span>Pocket 3</span></div>
+<p>展出的画作和物品</p>
+<div class="tip">💡 注意博物馆拍摄规定</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 个人感受</strong><span>手机</span></div>
+<p>各自分享最触动的瞬间</p>
+<div class="tip">💡 增加深度内容</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以聊聊对弗里达的了解或感受</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 画作细节</span><span>☐ 花园植物</span><span>☐ 其他游客</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🚶</span>
+<div class="info"><h3>科约阿坎区</h3><p>35秒 · 悠闲/发现</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 街道漫步</strong><span>Pocket 3</span></div>
+<p>彩色房屋和鹅卵石街道</p>
+<div class="tip">💡 捕捉街道特色</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 市场探索</strong><span>Pocket 3</span></div>
+<p>当地市场的热闹场景</p>
+<div class="tip">💡 捕捉生活气息</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 街头小吃</strong><span>手机</span></div>
+<p>尝试路边摊</p>
+<div class="tip">💡 敢于尝试新东西</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 当地互动</strong><span>手机</span></div>
+<p>和摊贩或当地人的对话</p>
+<div class="tip">💡 用简单西语交流加分！</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>挑战：用西班牙语完成一次购物</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 手工艺品</span><span>☐ 水果摊</span><span>☐ 街头音乐人</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🌳</span>
+<div class="info"><h3>查普尔特佩克公园</h3><p>30秒 · 自然/休闲</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 公园入口</strong><span>Pocket 3</span></div>
+<p>公园入口和林荫大道</p>
+<div class="tip">💡 周末人会很多</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 城堡远景</strong><span>Pocket 3</span></div>
+<p>山顶城堡全景</p>
+<div class="tip">💡 找好角度</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 休闲时光</strong><span>手机</span></div>
+<p>三人在公园休息聊天</p>
+<div class="tip">💡 自然状态最好</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以做一个旅途到此的中期回顾</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 松鼠</span><span>☐ 划船的人</span><span>☐ 野餐的家庭</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🌃</span>
+<div class="info"><h3>夜市体验</h3><p>45秒 · 热闹/美食</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 夜市全景</strong><span>Pocket 3</span></div>
+<p>灯火通明的夜市场景</p>
+<div class="tip">💡 低光环境考验设备</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 美食大挑战</strong><span>手机</span></div>
+<p>各自选一样没吃过的食物</p>
+<div class="tip">💡 设计成小比赛</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 街头表演</strong><span>Pocket 3</span></div>
+<p>如果有音乐或表演</p>
+<div class="tip">💡 捕捉当地夜生活</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'今晚谁选的最好吃/最难吃？'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 食物特写</span><span>☐ 人群</span><span>☐ 霓虹灯</span></div>
+</div>
+</details>
+</section>
+
+<!-- DAY 4 -->
+<section class="day" id="day4">
+<div class="day-header hl">
+<h2>🌋 火山挑战日 ⭐重点</h2>
+<p>周四 · 5个场景 · 约245秒素材 · 最有意义的一天！</p>
+</div>
+
+<details class="scene">
+<summary>
+<span class="icon">⏰</span>
+<div class="info"><h3>凌晨出发</h3><p>25秒 · 紧张/兴奋</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 闹钟响</strong><span>手机</span></div>
+<p>凌晨3-4点的闹钟+起床状态</p>
+<div class="tip">💡 真实的痛苦起床更有感染力</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 准备装备</strong><span>Pocket 3</span></div>
+<p>检查登山装备、补给</p>
+<div class="tip">💡 展示专业准备</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 出发状态</strong><span>手机</span></div>
+<p>睡眼惺忪上车</p>
+<div class="tip">💡 记录真实状态</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'为什么我们要这么早...' '今天可能是最累的一天'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 装备特写</span><span>☐ 凌晨街道</span><span>☐ 导航地图</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">⛰️</span>
+<div class="info"><h3>抵达登山起点</h3><p>30秒 · 壮观/敬畏</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 火山初见</strong><span>Pocket 3</span></div>
+<p>第一次看到Popocatépetl的轮廓</p>
+<div class="tip">💡 如果有日出光线会很棒</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 起点准备</strong><span>Pocket 3</span></div>
+<p>在登山口做最后准备</p>
+<div class="tip">💡 展示海拔高度标识</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 向导介绍</strong><span>手机</span></div>
+<p>听取安全须知和路线讲解</p>
+<div class="tip">💡 增加专业性</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>向导讲解+三人互相打气</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 登山路线图</span><span>☐ 其他登山者</span><span>☐ 火山远景</span></div>
+</div>
+</details>
+
+<details class="scene" open>
+<summary>
+<span class="icon">🥾</span>
+<div class="info"><h3>⭐ 攀登过程（核心场景）</h3><p>90秒 · 挑战/坚持</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表（7个关键镜头）</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 出发镜头</strong><span>Pocket 3</span></div>
+<p>开始攀登的第一步</p>
+<div class="tip">💡 记录起点</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 沿途风景</strong><span>Pocket 3</span></div>
+<p>不同海拔的风景变化</p>
+<div class="tip">💡 每500米拍一次对比</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 团队状态</strong><span>手机</span></div>
+<p>三人互相鼓励、疲惫状态</p>
+<div class="tip">💡 最真实的部分</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 高原反应</strong><span>手机</span></div>
+<p>如有人不适的真实记录</p>
+<div class="tip">💡 安全第一，但也是好素材</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#5 休息站</strong><span>Pocket 3</span></div>
+<p>补充能量、调整状态</p>
+<div class="tip">💡 展示登山的真实辛苦</div>
+</div>
+<div class="shot" style="border:2px solid #ff6b35">
+<div class="shot-head"><strong>#6 ⭐关键时刻（高潮）</strong><span>手机</span></div>
+<p>想放弃但坚持的瞬间</p>
+<div class="tip">💡 这会是视频高潮！情感独白</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#7 延时镜头</strong><span>Pocket 3</span></div>
+<p>云层流动、光影变化</p>
+<div class="tip">💡 在休息时架好拍摄</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'还能继续吗？' '我们可以的' '再坚持一下'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 登山杖</span><span>☐ 运动饮料</span><span>☐ 队伍</span><span>☐ 脚步特写</span></div>
+</div>
+</details>
+
+<details class="scene" open>
+<summary>
+<span class="icon">🏔️</span>
+<div class="info"><h3>⭐ 登顶/目标点（高潮）</h3><p>60秒 · 成就/感动</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 最后冲刺</strong><span>Pocket 3</span></div>
+<p>接近目标的最后100米</p>
+<div class="tip">💡 能量要在这里爆发</div>
+</div>
+<div class="shot" style="border:2px solid #ff6b35">
+<div class="shot-head"><strong>#2 ⭐⭐ 到达瞬间（最重要）</strong><span>手机</span></div>
+<p>踏上目标点的那一刻</p>
+<div class="tip">💡 这是最重要的镜头！多角度拍摄</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 全景展示</strong><span>Pocket 3</span></div>
+<p>360度展示眼前景色</p>
+<div class="tip">💡 安静10秒让观众感受</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#4 庆祝拥抱</strong><span>手机三脚架</span></div>
+<p>三人庆祝的真实反应</p>
+<div class="tip">💡 情感流露</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#5 感言时刻</strong><span>手机</span></div>
+<p>各自说一句感受</p>
+<div class="tip">💡 最真实的情感分享</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'我们做到了！' '这辈子都忘不了' '值了'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 云海</span><span>☐ 远处山峰</span><span>☐ 火山口（如可见）</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🍺</span>
+<div class="info"><h3>下山与庆功</h3><p>40秒 · 轻松/满足</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 下山状态</strong><span>手机</span></div>
+<p>下山的轻松vs肌肉酸痛</p>
+<div class="tip">💡 对比上山的状态</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 返回文明</strong><span>Pocket 3</span></div>
+<p>离开山区回到城市</p>
+<div class="tip">💡 从荒野到繁华的对比</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 庆功宴</strong><span>手机</span></div>
+<p>当晚吃大餐庆祝</p>
+<div class="tip">💡 这是应得的奖励！</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>回顾今天的挑战，明天要瘫一天</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 疲惫的脸</span><span>☐ 美食特写</span><span>☐ 夜景</span></div>
+</div>
+</details>
+</section>
+
+<!-- DAY 5 -->
+<section class="day" id="day5">
+<div class="day-header">
+<h2>👋 告别墨西哥城</h2>
+<p>周五 · 4个场景 · 约110秒素材</p>
+</div>
+
+<details class="scene">
+<summary>
+<span class="icon">☕</span>
+<div class="info"><h3>最后的早晨</h3><p>25秒 · 不舍/回味</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 清晨街景</strong><span>Pocket 3</span></div>
+<p>Airbnb周围街道的清晨</p>
+<div class="tip">💡 最后一次拍摄住所周围</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 收拾行李</strong><span>手机</span></div>
+<p>打包行李+纪念品展示</p>
+<div class="tip">💡 展示买了什么</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 告别住所</strong><span>Pocket 3</span></div>
+<p>最后看一眼Airbnb</p>
+<div class="tip">💡 情感收尾</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>可以分享这几天最难忘的瞬间</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 纪念品</span><span>☐ 照片回顾</span><span>☐ 街角咖啡店</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🚶</span>
+<div class="info"><h3>最后的闲逛</h3><p>35秒 · 珍惜/漫步</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 街头漫步</strong><span>Pocket 3</span></div>
+<p>在喜欢的区域最后逛逛</p>
+<div class="tip">💡 走之前没去过的小巷</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 最后的美食</strong><span>手机</span></div>
+<p>再吃一次最爱的食物</p>
+<div class="tip">💡 带点仪式感</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 当地购物</strong><span>Pocket 3</span></div>
+<p>买最后的伴手礼</p>
+<div class="tip">💡 砍价互动</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'下次来还要吃这个' '还有好多没去的地方'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 街头艺术</span><span>☐ 最后的风景</span><span>☐ 当地人</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🛫</span>
+<div class="info"><h3>机场告别</h3><p>30秒 · 感慨/回忆</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 前往机场</strong><span>Pocket 3</span></div>
+<p>在出租车上回望城市</p>
+<div class="tip">💡 城市渐远的感觉</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 机场时刻</strong><span>手机</span></div>
+<p>办理登机、安检后等待</p>
+<div class="tip">💡 旅途即将结束</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#3 总结感言</strong><span>手机三脚架</span></div>
+<p>三人各说一句对这次旅行的总结</p>
+<div class="tip">💡 真诚的分享</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>总结：'如果用三个词形容这次旅行...'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 登机牌</span><span>☐ 免税店</span><span>☐ 机场窗外</span></div>
+</div>
+</details>
+
+<details class="scene">
+<summary>
+<span class="icon">🎬</span>
+<div class="info"><h3>结尾彩蛋</h3><p>20秒 · 欢乐/期待</p></div>
+</summary>
+<div class="scene-body">
+<div class="label">📹 分镜列表</div>
+<div class="shot">
+<div class="shot-head"><strong>#1 花絮剪辑</strong><span>混合</span></div>
+<p>整个旅程中的NG镜头、搞笑瞬间</p>
+<div class="tip">💡 收集全程的搞笑素材</div>
+</div>
+<div class="shot">
+<div class="shot-head"><strong>#2 下次预告</strong><span>手机</span></div>
+<p>在飞机上讨论下一次去哪</p>
+<div class="tip">💡 给观众留下期待</div>
+</div>
+<div class="dialogue"><strong>💬 台词建议</strong><p>'下次去哪？' '不知道，但肯定要一起'</p></div>
+<div class="broll"><strong>🎞️ B-Roll清单</strong><span>☐ 旅途回忆</span><span>☐ 笑场镜头</span><span>☐ 意外瞬间</span></div>
+</div>
+</details>
+</section>
+
+</main>
+
+<!-- 制作备忘 -->
+<div class="section">
+<h3>📷 设备使用建议</h3>
+<div class="item">
+<strong>DJI Pocket 3</strong>
+<span>主力机：稳定画面、延时、夜景</span><br>
+<small>4K/30fps日常 · 1080/60fps运动</small>
+</div>
+<div class="item">
+<strong>iPhone 17 Pro Max</strong>
+<span>自拍、快速抓拍、备用机</span><br>
+<small>开启Action Mode拍运动</small>
+</div>
+<div class="item">
+<strong>三脚架</strong>
+<span>合影、延时、固定镜头独白</span>
+</div>
+</div>
+
+<div class="section">
+<h3>🎵 配乐建议</h3>
+<div class="item">♪ 拉丁风格BGM → 城市探索</div>
+<div class="item">♪ 史诗配乐 → 金字塔和火山</div>
+<div class="item">♪ 轻快节奏 → 美食和搞笑片段</div>
+<div class="item">♪ 感性钢琴 → 情感时刻</div>
+</div>
+
+<div class="section">
+<h3>✂️ 剪辑风格</h3>
+<div class="item">转场：简洁切换为主，偶尔用创意转场</div>
+<div class="item">字幕：搞笑吐槽+知识科普</div>
+<div class="item">节奏：轻松段落快剪，情感段落留白</div>
+<div class="item">片长：15-20分钟完整版 / 3-5分钟精华版</div>
+</div>
+
+<div class="section">
+<h3>⚡ 综艺感元素</h3>
+<div class="fun">
+<div><span class="emoji">🎯</span><span class="title">小挑战</span><span class="desc">西语点餐、猜价格</span></div>
+<div><span class="emoji">💬</span><span class="title">采访</span><span class="desc">问当地人问题</span></div>
+<div><span class="emoji">😂</span><span class="title">NG镜头</span><span class="desc">收集失误笑场</span></div>
+<div><span class="emoji">🏆</span><span class="title">投票</span><span class="desc">最佳美食评选</span></div>
+<div><span class="emoji">📝</span><span class="title">科普</span><span class="desc">历史文化冷知识</span></div>
+<div><span class="emoji">🎬</span><span class="title">彩蛋</span><span class="desc">片尾搞笑幕后</span></div>
+</div>
+</div>
+
+<footer>
+🎬 墨西哥城 Vlog 拍摄分镜方案<br>
+祝拍摄顺利！¡Buen viaje! 🇲🇽
+</footer>
+
+<script>
+function setActive(el){document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));el.classList.add('active')}
+if(!location.hash)location.hash='#day0';
+</script>
+</body>
+</html>
